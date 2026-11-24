@@ -53,7 +53,7 @@ export async function listContacts(societyId, query) {
   }
 
   const whereSql = filters.join(' AND ');
-  const [rows] = await sqlPool.execute(
+  const [rows] = await sqlPool.query(
     `SELECT co.id, co.contact_code AS contactCode, co.person_name AS personName,
             co.mobile_number AS mobileNumber, co.whatsapp_available AS whatsappAvailable,
             co.status, co.updated_at AS updatedAt, cat.name AS categoryName, sub.name AS subcategoryName,
@@ -71,7 +71,7 @@ export async function listContacts(societyId, query) {
     [...params, pageSize, offset]
   );
 
-  const [countRows] = await sqlPool.execute(
+  const [countRows] = await sqlPool.query(
     `SELECT COUNT(*) AS total FROM contacts co WHERE ${whereSql}`,
     params
   );
