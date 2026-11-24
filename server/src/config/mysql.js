@@ -13,7 +13,10 @@ const requiresSsl =
     sslMode?.toLowerCase() === "required" ||
     sslAccept?.toLowerCase() === "strict";
 
-const caCertificate = process.env.DB_CA_CERT?.replace(/\\n/g, "\n");
+const isAiven = databaseUrl.hostname.includes("aivencloud.com");
+const caCertificate = isAiven
+    ? process.env.DB_CA_CERT?.replace(/\\n/g, "\n")
+    : undefined;
 
 export const sqlPool = mysql.createPool({
     uri: databaseUrl.toString(),
