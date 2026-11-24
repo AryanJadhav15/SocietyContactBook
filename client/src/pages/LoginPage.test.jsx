@@ -3,6 +3,10 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import LoginPage from './LoginPage.jsx';
 
+vi.mock('../api/client.js', () => ({
+  api: { get: vi.fn().mockResolvedValue({ data: {} }) }
+}));
+
 vi.mock('../context/AuthContext.jsx', () => ({
   useAuth: () => ({ user: null, login: vi.fn() })
 }));

@@ -2,7 +2,8 @@ import axios from 'axios';
 
 export const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || (import.meta.env.PROD ? '/api' : 'http://localhost:4000/api'),
-  withCredentials: true
+  withCredentials: true,
+  timeout: 90000 // 90 seconds to tolerate free-tier cold starts
 });
 
 api.interceptors.request.use((config) => {
