@@ -80,6 +80,8 @@ export default function ContactFormPage() {
         workDetail: {
           ...emptyForm.workDetail,
           ...(contact.workDetail || {}),
+          experienceYears: contact.workDetail?.experienceYears ?? '',
+          workingSince: contact.workDetail?.workingSince ?? '',
           workingDays: contact.workDetail?.workingDays.map((item) => item.day) || []
         },
         medicalDetail: { ...emptyForm.medicalDetail, ...(contact.medicalDetail || {}) },
@@ -122,7 +124,7 @@ export default function ContactFormPage() {
         : await api.post('/contacts', payload);
       navigate(`/contacts/${unwrap(response).id}`);
     } catch (err) {
-      setError(err.response?.data?.error?.message || 'Unable to save contact');
+      setError(formatApiError(err, 'Unable to save contact'));
     } finally {
       setSaving(false);
     }
@@ -290,7 +292,7 @@ export default function ContactFormPage() {
               type="number"
               min="0"
               placeholder="e.g. 5"
-              value={form.workDetail.experienceYears || ''}
+              value={form.workDetail.experienceYears ?? ''}
               onChange={(e) =>
                 setForm({
                   ...form,
@@ -306,7 +308,7 @@ export default function ContactFormPage() {
               type="number"
               min="1950"
               placeholder="e.g. 2018"
-              value={form.workDetail.workingSince || ''}
+              value={form.workDetail.workingSince ?? ''}
               onChange={(e) =>
                 setForm({
                   ...form,
@@ -615,7 +617,25 @@ function CheckboxGroup({ title, items, selected, onToggle }) {
   );
 }
 
-function normalize(form) {
+function toNullableNumber(value) {
+  if (value === '' || value === null || value === undefined) return null;
+  return Number(value);
+}
+
+function formatApiError(err, fallback) {
+  const apiError = err.response?.data?.error;
+  if (!apiError) return fallback;
+  const fieldEntries = Object.entries(apiError.details?.fieldErrors || {});
+  if (fieldEntries.length > 0) {
+    const detailsText = fieldEntries
+      .map(([field, msgs]) => `${field}: ${msgs.join(', ')}`)
+      .join(' | ');
+    return `${apiError.message} (${detailsText})`;
+  }
+  return apiError.message || fallback;
+}
+
+export function normalize(form) {
   return {
     ...form,
     categoryId: Number(form.categoryId),
@@ -624,10 +644,8 @@ function normalize(form) {
     serviceIds: form.serviceIds.map(Number),
     workDetail: {
       ...form.workDetail,
-      experienceYears:
-        form.workDetail.experienceYears === '' ? null : Number(form.workDetail.experienceYears),
-      workingSince:
-        form.workDetail.workingSince === '' ? null : Number(form.workDetail.workingSince)
+      experienceYears: toNullableNumber(form.workDetail.experienceYears),
+      workingSince: toNullableNumber(form.workDetail.workingSince)
     },
     flatAssociations: form.flatAssociations
       .filter((item) => item.flatId)
