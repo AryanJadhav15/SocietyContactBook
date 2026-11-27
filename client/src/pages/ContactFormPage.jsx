@@ -213,9 +213,10 @@ export default function ContactFormPage() {
             />
           </Field>
 
-          <Field label="Gender">
+          <Field label="Gender" required>
             <select
               className="input"
+              required
               value={form.gender}
               onChange={(e) => setForm({ ...form, gender: e.target.value })}
             >

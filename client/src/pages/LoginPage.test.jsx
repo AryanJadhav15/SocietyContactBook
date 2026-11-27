@@ -12,12 +12,13 @@ vi.mock('../context/AuthContext.jsx', () => ({
 }));
 
 describe('LoginPage', () => {
-  it('renders the login form', () => {
+  it('renders the login form with required indicators', () => {
     render(
       <MemoryRouter>
         <LoginPage />
       </MemoryRouter>
     );
     expect(screen.getByRole('button', { name: /sign in/i })).toBeTruthy();
+    expect(screen.getAllByText('*')).toHaveLength(2);
   });
 });

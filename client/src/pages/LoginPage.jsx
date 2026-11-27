@@ -4,6 +4,7 @@ import { Shield, Loader2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { api } from '../api/client.js';
 import ErrorBanner from '../components/ui/ErrorBanner.jsx';
+import Field from '../components/ui/Field.jsx';
 import ThemeToggle from '../components/ui/ThemeToggle.jsx';
 
 export default function LoginPage() {
@@ -93,8 +94,7 @@ export default function LoginPage() {
         </div>
 
         <form onSubmit={submit} className="space-y-4">
-          <label className="block space-y-1.5">
-            <span className="label">Email Address</span>
+          <Field label="Email Address" required>
             <input
               className="input"
               type="email"
@@ -103,10 +103,9 @@ export default function LoginPage() {
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               required
             />
-          </label>
+          </Field>
 
-          <label className="block space-y-1.5">
-            <span className="label">Password</span>
+          <Field label="Password" required>
             <input
               className="input"
               type="password"
@@ -115,7 +114,7 @@ export default function LoginPage() {
               onChange={(e) => setForm({ ...form, password: e.target.value })}
               required
             />
-          </label>
+          </Field>
 
           {wakingUp && (
             <div className="flex items-center gap-2.5 rounded-lg border border-amber-500/20 bg-amber-500/10 px-3.5 py-2.5 text-xs font-medium text-amber-700 dark:text-amber-400">
