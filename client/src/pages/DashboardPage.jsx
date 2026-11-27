@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Building2, ChevronRight, Phone, Plus, Users } from 'lucide-react';
 import { api, unwrap } from '../api/client.js';
+import { useAuth } from '../context/AuthContext.jsx';
 
 export default function DashboardPage() {
+  const { isAdmin } = useAuth();
   const [data, setData] = useState(null);
 
   useEffect(() => {
@@ -142,9 +144,11 @@ export default function DashboardPage() {
                 Latest directory changes
               </p>
             </div>
-            <Link to="/contacts/new" className="btn-primary text-xs">
-              <Plus size={15} /> Add
-            </Link>
+            {isAdmin && (
+              <Link to="/contacts/new" className="btn-primary text-xs">
+                <Plus size={15} /> Add
+              </Link>
+            )}
           </div>
 
           <div className="mt-3 divide-y divide-[var(--color-border)]">

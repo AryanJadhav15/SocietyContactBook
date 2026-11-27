@@ -20,11 +20,11 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<DashboardPage />} />
           <Route path="contacts" element={<ContactDirectoryPage />} />
-          <Route path="contacts/new" element={<ContactFormPage />} />
           <Route path="contacts/:id" element={<ContactDetailsPage />} />
-          <Route path="contacts/:id/edit" element={<ContactFormPage />} />
           <Route path="flats" element={<FlatsPage />} />
           <Route element={<ProtectedRoute adminOnly />}>
+            <Route path="contacts/new" element={<ContactFormPage />} />
+            <Route path="contacts/:id/edit" element={<ContactFormPage />} />
             <Route path="users" element={<UsersPage />} />
           </Route>
         </Route>
